@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Subjects</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; }
+    .box { max-width: 400px; margin: 50px auto; padding: 25px; background: white; border-radius: 12px; text-align: center; }
+    #subject { width: 60%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 14px; background: #0ea5e9; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    button:focus { outline: none; }
+    .card { margin-top: 15px; padding: 15px; background: #f1f5f9; border-radius: 8px; text-align: left; }
+    .card h3 { margin: 0 0 8px; }
+    .card button { padding: 6px 10px; margin-top: 10px; }
+    .card .red { background: #dc2626; }
+    progress { width: 100%; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Subjects</h1>
+
+    <input id="subject" placeholder="Subject ka naam">
+    <button onclick="addSubject()">Add</button>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    let subjects = JSON.parse(localStorage.getItem("subjects")) || [];
+
+    function save() {
+      localStorage.setItem("subjects", JSON.stringify(subjects));
+    }
+
+    function showSubjects() {
+      let html = "";
+      for (let i = 0; i < subjects.length; i++) {
+        let topics = subjects[i].topics;
+        let done = 0;
+        let topicHtml = "";
+
+        for (let j = 0; j < topics.length; j++) {
+          if (topics[j].done) done++;
+          topicHtml += "<label class='" + (topics[j].done ? "done" : "") + "'>";
+          topicHtml += "<input type='checkbox' " + (topics[j].done ? "checked" : "") + " onchange='toggleTopic(" + i + "," + j + ")'> " + topics[j].name;
+          topicHtml += "</label><br>";
+        }
+
+        let percent = topics.length ? Math.round(done / topics.length * 100) : 0;
+
+        html += "<div class='card'>";
+        html += "<h3>" + subjects[i].name + " - " + percent + "%</h3>";
+        html += "<progress value='" + percent + "' max='100'></progress><br>";
+        html += topicHtml;
+        html += "<button onclick='addTopic(" + i + ")'>+ Topic</button> ";
+        html += "<button class='red' onclick='deleteSubject(" + i + ")'>Delete</button>";
+        html += "</div>";
+      }
+      document.getElementById("list").innerHTML = html;
+    }
+
+    function addSubject() {
+      let name = document.getElementById("subject").value;
+      if (name === "") return;
+      subjects.push({ name: name, topics: [] });
+      document.getElementById("subject").value = "";
+      save();
+      showSubjects();
+    }
+
+    function addTopic(i) {
+      let name = prompt("Topic ka naam?");
+      if (!name) return;
+      subjects[i].topics.push({ name: name, done: false });
+      save();
+      showSubjects();
+    }
+
+    function toggleTopic(i, j) {
+      subjects[i].topics[j].done = !subjects[i].topics[j].done;
+      save();
+      showSubjects();
+    }
+
+    function deleteSubject(i) {
+      if (!confirm("Delete karna hai?")) return;
+      subjects.splice(i, 1);
+      save();
+      showSubjects();
+    }
+
+    showSubjects();
+  </script>
+</body>
+</html>

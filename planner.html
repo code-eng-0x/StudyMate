@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Planner</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; }
+    .box { max-width: 400px; margin: 50px auto; padding: 25px; background: white; border-radius: 12px; text-align: center; }
+    #task { width: 60%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 14px; background: #0ea5e9; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    button:focus { outline: none; }
+    ul { padding: 0; list-style: none; text-align: left; }
+    li { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 8px; }
+    li button { padding: 6px 10px; background: #dc2626; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Planner</h1>
+
+    <input id="task" placeholder="Aaj ka task">
+    <button onclick="addTask()">Add</button>
+
+    <p id="count"></p>
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function save() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function showTasks() {
+      let html = "";
+      let done = 0;
+      for (let i = 0; i < tasks.length; i++) {
+        if (tasks[i].done) done++;
+        html += "<li><label class='" + (tasks[i].done ? "done" : "") + "'>";
+        html += "<input type='checkbox' " + (tasks[i].done ? "checked" : "") + " onchange='toggleTask(" + i + ")'> " + tasks[i].text;
+        html += "</label><button onclick='deleteTask(" + i + ")'>Delete</button></li>";
+      }
+      document.getElementById("list").innerHTML = html;
+      document.getElementById("count").textContent = "Completed: " + done + "/" + tasks.length;
+    }
+
+    function addTask() {
+      let text = document.getElementById("task").value;
+      if (text === "") return;
+      tasks.push({ text: text, done: false });
+      document.getElementById("task").value = "";
+      save();
+      showTasks();
+    }
+
+    function toggleTask(i) {
+      tasks[i].done = !tasks[i].done;
+      save();
+      showTasks();
+    }
+
+    function deleteTask(i) {
+      tasks.splice(i, 1);
+      save();
+      showTasks();
+    }
+
+    showTasks();
+  </script>
+</body>
+</html>

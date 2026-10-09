@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Skills</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; }
+    .box { max-width: 400px; margin: 50px auto; padding: 25px; background: white; border-radius: 12px; text-align: center; }
+    input { width: 60%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 14px; background: #0ea5e9; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    ul { padding: 0; list-style: none; text-align: left; }
+    li { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 8px; }
+    li button { padding: 6px 10px; background: #dc2626; }
+    button:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>My Skills</h1>
+
+    <input id="skill" placeholder="Skill likho">
+    <button onclick="addSkill()">Add</button>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    let skills = JSON.parse(localStorage.getItem("skills")) || [];
+
+    function showSkills() {
+      let html = "";
+      for (let i = 0; i < skills.length; i++) {
+        html += "<li><span>" + skills[i] + "</span><button onclick='deleteSkill(" + i + ")'>Delete</button></li>";
+      }
+      document.getElementById("list").innerHTML = html;
+    }
+
+    function addSkill() {
+      let name = document.getElementById("skill").value;
+      if (name === "") return;
+      skills.push(name);
+      localStorage.setItem("skills", JSON.stringify(skills));
+      document.getElementById("skill").value = "";
+      showSkills();
+    }
+
+    function deleteSkill(i) {
+      skills.splice(i, 1);
+      localStorage.setItem("skills", JSON.stringify(skills));
+      showSkills();
+    }
+
+    showSkills();
+  </script>
+</body>
+</html>

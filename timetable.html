@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Timetable</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; }
+    .box { max-width: 400px; margin: 50px auto; padding: 25px; background: white; border-radius: 12px; text-align: center; }
+    input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 14px; background: #0ea5e9; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    button:focus { outline: none; }
+    ul { padding: 0; list-style: none; text-align: left; }
+    li { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 8px; }
+    li button { padding: 6px 10px; background: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Timetable</h1>
+
+    <input type="time" id="time">
+    <input id="subject" placeholder="Subject" style="width: 30%">
+    <button onclick="addPeriod()">Add</button>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    let periods = JSON.parse(localStorage.getItem("timetable")) || [];
+
+    function save() {
+      localStorage.setItem("timetable", JSON.stringify(periods));
+    }
+
+    function showPeriods() {
+      // time ke hisaab se sort karo
+      periods.sort(function (a, b) { return a.time.localeCompare(b.time); });
+      let html = "";
+      for (let i = 0; i < periods.length; i++) {
+        html += "<li><span>" + periods[i].time + " - " + periods[i].subject + "</span><button onclick='deletePeriod(" + i + ")'>Delete</button></li>";
+      }
+      document.getElementById("list").innerHTML = html;
+    }
+
+    function addPeriod() {
+      let time = document.getElementById("time").value;
+      let subject = document.getElementById("subject").value;
+      if (time === "" || subject === "") return;
+      periods.push({ time: time, subject: subject });
+      document.getElementById("subject").value = "";
+      save();
+      showPeriods();
+    }
+
+    function deletePeriod(i) {
+      periods.splice(i, 1);
+      save();
+      showPeriods();
+    }
+
+    showPeriods();
+  </script>
+</body>
+</html>
