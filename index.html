@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>StudyMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside>
+
+        <div class="logo-section">
+
+            <h2>
+                <span class="logo-icon">🎓</span>
+                StudyMate
+            </h2>
+
+            <p class="tagline">YOUR LEARNING SPACE</p>
+
+        </div>
+
+        <p class="workspace-title">WORKSPACE</p>
+
+        <nav>
+
+            <a href="#">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="#">
+                <span>📖</span>
+                Subjects
+            </a>
+
+            <a href="#">
+                <span>&lt;/&gt;</span>
+                Skills
+            </a>
+
+            <a href="#">
+                <span>▣</span>
+                Timetable
+            </a>
+
+            <a href="#">
+                <span>☑</span>
+                Planner
+            </a>
+
+            <a href="#">
+                <span>↗</span>
+                Progress
+            </a>
+
+        </nav>
+
+        <nav>
+            <a href="#" id="logout">
+                <span>↪</span>
+                Logout
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main>
+
+        <!-- Header -->
+
+        <header>
+            <h1>Good Morning, Switi 👋</h1>
+            <p>Semester: 3rd</p>
+        </header>
+
+
+        <!-- Summary Cards -->
+
+        <section>
+
+            <div>
+                <h3>Syllabus</h3>
+                <p>64%</p>
+                <span>Progress</span>
+            </div>
+
+            <div>
+                <h3>Tasks</h3>
+                <p id="taskCount">0/5</p>
+                <span>Completed</span>
+            </div>
+
+            <div>
+                <h3>DSA</h3>
+                <p id="dsaCount">45</p>
+                <span>Problems Solved</span>
+            </div>
+
+            <div>
+                <h3>Web Development</h3>
+                <p>65%</p>
+                <span>Progress</span>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Sections -->
+
+        <section>
+
+            <!-- Syllabus -->
+
+            <div>
+
+                <h2>Syllabus Progress</h2>
+
+                <h3>Data Structures</h3>
+
+                <label>
+                    <input type="checkbox" class="syllabus">
+                    Unit 1
+                </label>
+
+                <br>
+
+                <label>
+                    <input type="checkbox" class="syllabus">
+                    Unit 2
+                </label>
+
+                <br>
+
+                <label>
+                    <input type="checkbox" class="syllabus">
+                    Unit 3
+                </label>
+
+                <br>
+
+                <label>
+                    <input type="checkbox" class="syllabus">
+                    Unit 4
+                </label>
+
+                <br>
+
+                <label>
+                    <input type="checkbox" class="syllabus">
+                    Unit 5
+                </label>
+
+                <br>
+
+                <label>
+                    <input type="checkbox" class="syllabus">
+                    Unit 6
+                </label>
+
+                <p>
+                    Progress:
+                    <span id="syllabusProgress">0%</span>
+                </p>
+
+            </div>
+
+
+            <!-- Tasks -->
+
+            <div>
+
+                <h2>Today's Tasks</h2>
+
+                <label>
+                    <input type="checkbox" class="task">
+                    Complete DSA problem
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" class="task">
+                    Study Mathematics
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" class="task">
+                    Practice HTML
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" class="task">
+                    Read Atomic Habits
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" class="task">
+                    Practice JavaScript
+                </label>
+
+                <p>
+                    Completed:
+                    <span>0/5</span>
+                </p>
+
+            </div>
+
+
+            <!-- Timetable -->
+
+            <div>
+
+                <h2>Today's Timetable</h2>
+
+                <p>09:00 AM - DSA</p>
+                <p>10:00 AM - Mathematics</p>
+                <p>11:00 AM - FREE</p>
+                <p>12:00 PM - Lunch</p>
+                <p>01:00 PM - OS</p>
+
+                <p id="freePeriod">1 hour free!</p>
+
+            </div>
+
+
+            <!-- Technical Skills -->
+
+            <div>
+
+                <h2>Technical Skills</h2>
+
+                <p>
+                    DSA -
+                    <span id="dsaCountSkill">45</span>
+                    Problems Solved
+                    <button id="dsaButton">+1</button>
+                </p>
+
+                <p>HTML - 80%</p>
+                <p>CSS - 65%</p>
+                <p>JavaScript - 45%</p>
+
+            </div>
+
+        </section>
+
+    </main>
+    
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
