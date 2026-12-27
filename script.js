@@ -191,6 +191,25 @@ if (logout) {
     });
 
 }
+// ===============================
+// SIDEBAR TOGGLE
+// ===============================
+
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.querySelector("aside");
+const main = document.querySelector("main");
+
+if (menuButton && sidebar && main) {
+
+    menuButton.addEventListener("click", function() {
+
+        sidebar.classList.toggle("closed");
+        main.classList.toggle("expanded");
+        menuButton.classList.toggle("closed");
+
+    });
+
+}
 
 
 
